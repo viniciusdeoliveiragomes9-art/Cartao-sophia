@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sophia 💙</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+/* PARTÍCULAS */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* NOME EM DESTAQUE */
+.nome {
+    position: absolute;
+    top: 20%;
+    width: 100%;
+    text-align: center;
+    font-size: 40px;
+    opacity: 0;
+    animation: aparecer 3s forwards;
+}
+
+@keyframes aparecer {
+    to {opacity: 1;}
+}
+
+/* FOTO */
+.foto {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.4);
+    opacity: 0;
+    animation: aparecer 3s 2s forwards;
+}
+
+/* TEXTO CINEMA */
+.texto {
+    position: absolute;
+    bottom: 10%;
+    width: 90%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 18px;
+    opacity: 0;
+}
+
+/* BOTÃO */
+button {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #00c3ff;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="c"></canvas>
+
+<!-- MÚSICA -->
+<iframe id="music" width="0" height="0"
+src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&loop=1&playlist=VIDEO_ID"
+allow="autoplay"></iframe>
+
+<div class="nome">Sophia 💙</div>
+
+<img src="foto.jpg" class="foto">
+
+<div id="texto" class="texto"></div>
+
+<button onclick="ativar()">Ativar Som 🎵</button>
+
+<script>
+/* PARTÍCULAS */
+let canvas = document.getElementById("c");
+let ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let p=[];
+for(let i=0;i<100;i++){
+    p.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2});
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    p.forEach(a=>{
+        ctx.beginPath();
+        ctx.arc(a.x,a.y,a.r,0,Math.PI*2);
+        ctx.fill();
+        a.y+=0.5;
+        if(a.y>canvas.height)a.y=0;
+    });
+}
+setInterval(draw,30);
+
+/* TEXTO EM TEMPO (cinema) */
+let frases = [
+"Entre tudo que existe no mundo, você é a parte que faz sentido pra mim...",
+"Não é só sobre amar… é sobre sentir paz quando penso em você...",
+"Tem algo em você que me acalma e me faz querer ser melhor...",
+"Eu não sei explicar perfeitamente o que sinto, mas sei que é verdadeiro...",
+"Você não é só alguém especial… você é a minha escolha 💙"
+];
+
+let i=0;
+function mostrarTexto(){
+    if(i<frases.length){
+        let el=document.getElementById("texto");
+        el.style.opacity=1;
+        el.innerHTML=frases[i];
+        i++;
+        setTimeout(mostrarTexto,4000);
+    }
+}
+setTimeout(mostrarTexto,4000);
+
+/* NARRAÇÃO */
+function falar(){
+    let texto = frases.join(" ");
+    let msg = new SpeechSynthesisUtterance(texto);
+    msg.lang = "pt-BR";
+    msg.rate = 0.9;
+    speechSynthesis.speak(msg);
+}
+
+/* SOM */
+function ativar(){
+    document.getElementById("music").src += "&mute=0";
+    falar();
+}
+</script>
+
+</body>
+</html>
